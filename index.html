@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Badge Studio — редактор бейджей</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="script.js"></script>
+</head>
+<body>
+<div id="gate"><img src="favicon.svg" width="56" alt=""><h1>Badge Studio</h1><p id="message" role="status">Подключение…</p>
+<form id="signin" hidden>
+<label>Логин<input name="username" id="username" autocomplete="username" maxlength="48" required></label>
+<label>Пароль<input type="password" id="password" name="password" autocomplete="current-password" maxlength="128" required></label>
+<button class="primary wide" id="login" type="submit">Войти</button>
+</form></div>
+<div id="app" hidden>
+<header>
+<strong class="brand"><img src="favicon.svg" width="37" alt=""><span>Badge <em>Studio</em></span></strong>
+<div class="title"><input id="title" aria-label="Название проекта" maxlength="64" placeholder="Название проекта"><label for="title" data-icon="edit"></label></div>
+<button id="save" title="Сохранить проект (Ctrl+S)" data-icon="cloud"><span id="status" role="status">Сохранить</span></button>
+<div class="spacer"></div>
+<button id="projects" aria-label="Проекты" data-icon="folder">Проекты</button>
+<button class="square" id="theme" title="Переключить тему" data-icon="moon"></button>
+<button class="primary" id="print" data-icon="print">Печать</button>
+</header>
+<nav id="mobile"><button data-panel="left">Данные</button><button data-panel="stage">Холст</button><button data-panel="right">Дизайн</button></nav>
+<main>
+<aside id="left">
+<div class="heading"><h2>Данные</h2><button id="csv" data-icon="upload" class="subtle">Импорт CSV</button></div>
+<label>Мероприятие<input id="event" maxlength="100" placeholder="Название события"></label>
+<button id="upload" data-icon="image" class="dashed">Загрузить логотип</button>
+<input type="file" accept="image/png,image/jpeg,image/webp" id="file" hidden>
+<input type="file" accept=".csv" id="csvfile" hidden>
+<hr>
+<div class="heading"><h3>Участник</h3><span class="muted" id="position"></span></div>
+<label>Имя и фамилия<input id="name" maxlength="100" autocomplete="off" placeholder="Введите имя"></label>
+<label>Должность или роль<input id="role" maxlength="100" placeholder="Например, спикер"></label>
+<label>Организация<input id="org" maxlength="100" placeholder="Необязательно"></label>
+<button id="add" class="soft" data-icon="plus">Добавить участника</button>
+<hr>
+<div class="heading"><h3>Список участников <small id="count"></small></h3></div>
+<div id="people"></div>
+</aside>
+<section id="stage" aria-label="Рабочая область">
+<div class="toolbar">
+<div class="group"><button class="square" id="undo" title="Отменить (Ctrl+Z)" data-icon="undo"></button><button class="square" id="redo" title="Повторить (Ctrl+Y)" data-icon="redo"></button></div>
+<div class="tabs"><button id="flat" aria-pressed="true" data-icon="flat">2D</button><button id="volume" data-icon="box">3D</button></div>
+<div class="group"><button id="resetView" class="square" hidden title="Вернуть исходный ракурс (Home)" data-icon="reset"></button><button id="grid" class="square" title="Сетка" data-icon="grid"></button><button id="export" class="square" title="Скачать SVG или PNG" data-icon="download"></button></div>
+</div>
+<div id="work">
+<button id="size" data-icon="size" title="Формат печати"></button>
+<div id="viewport"><div id="scene"><div id="card"></div></div></div>
+<div id="below">
+
+<div id="warning" role="status"></div>
+<div class="group float"><button id="prev" class="square" title="Предыдущий участник" data-icon="left"></button><span id="page"></span><button id="next" class="square" title="Следующий участник" data-icon="right"></button></div>
+</div>
+</div>
+<div id="zoom" class="group float"><button class="square" id="minus" title="Уменьшить" data-icon="minus"></button><button id="scale" title="Вернуть 100%">100%</button><button class="square" id="plus" title="Увеличить" data-icon="plus"></button><button id="fit" class="square" title="Вписать" data-icon="fit"></button></div>
+</section>
+<aside id="right">
+<h2>Дизайн</h2>
+<button id="ai" data-icon="spark">Создать с ИИ <small id="mode"></small></button>
+<div class="tabs"><button id="library">Шаблоны</button><button id="custom">Свой шаблон</button></div>
+<div id="templates"></div>
+<div id="builder" hidden></div>
+<div id="colors"><hr><h3>Палитра</h3><div id="palette"></div></div>
+</aside>
+</main>
+</div>
+<dialog id="dialog" aria-labelledby="caption"><div class="heading"><h2 id="caption"></h2><button id="close" class="square" title="Закрыть" data-icon="close"></button></div><div id="content"></div><p role="alert" id="error"></p></dialog>
+<div id="toast" role="status" hidden></div>
+<div id="sheets"></div>
+</body></html>
